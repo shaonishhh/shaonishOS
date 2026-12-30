@@ -1158,7 +1158,6 @@ let
       environment.systemPackages = with pkgs; [
         # files, office, reading
         shared-mime-info
-        kdePackages.dolphin
         atril
         xournalpp
         adwaita-icon-theme
@@ -1168,20 +1167,9 @@ let
         gnome-maps
 
         # chat and internet
-        telegram-desktop
         mumble
         openvpn
         riseup-vpn
-        tor-browser
-
-        # art and video
-        krita
-        pinta
-        inkscape
-        libresprite
-        kdePackages.kdenlive
-        kdePackages.glaxnimate
-        fontforge-gtk
 
         # terminal and coding
         gnumake
@@ -1212,52 +1200,12 @@ let
         vulkan-tools
         spice-vdagent
 
-        # heavy or needs a server: remove the # on what you want
-        # chromium upscayl material-maker davinci-resolve
-        # nextcloud-client gotify-desktop proton-vpn
       ];
     };
 
   shaonishosBigHome = { pkgs, ... }: {
     # ----- Sync folders between devices, no account -----
     services.syncthing.enable = true;
-
-    # ----- Firefox with your bookmarks -----
-    programs.firefox = {
-      enable = true;
-      policies.DisableFirefoxAccounts = true;
-      profiles.default.bookmarks = {
-        force = true;
-        settings = [
-          {
-            name = "Bookmarks Toolbar";
-            toolbar = true;
-            bookmarks = [
-              {
-                name = "Jellyfin";
-                url = "http://localhost:8096";
-              }
-              {
-                name = "Netflix";
-                url = "https://www.netflix.com";
-              }
-              {
-                name = "Crave";
-                url = "https://www.crave.ca";
-              }
-              {
-                name = "Prime";
-                url = "https://www.primevideo.com";
-              }
-              {
-                name = "YouTube";
-                url = "https://www.youtube.com";
-              }
-            ];
-          }
-        ];
-      };
-    };
 
     # ----- Neovim extras, keeping your light colors -----
     programs.nixvim = { pkgs, config, ... }: {
@@ -1323,17 +1271,6 @@ let
 
     # apps with no programs.* switch are installed as packages
     environment.systemPackages = [
-      /*
-        AFFINITY: off
-        # built with affinity-nix's own nixpkgs, so it matches their cache
-        (import inputs.affinity-nix.inputs.nixpkgs {
-          inherit (pkgs.stdenv.hostPlatform) system;
-          config.allowUnfree = true;
-          overlays = [ inputs.affinity-nix.overlays.default ];
-        }).affinity-v3
-        #
-      */
-
       pkgs.jdk
       pkgs.go-mtpfs
       pkgs.unzip
@@ -1342,15 +1279,6 @@ let
       pkgs.rustup
       pkgs.grim
       pkgs.slurp
-
-      # Dolphin and its helpers
-      pkgs.kdePackages.qtsvg
-      pkgs.kdePackages.ffmpegthumbs
-      pkgs.kdePackages.dolphin
-      pkgs.kdePackages.kio
-      pkgs.kdePackages.kio-extras
-      pkgs.kdePackages.kio-fuse
-      pkgs.kdePackages.kwallet
     ];
     # ----- Extra services -----
     services.fwupd.enable = true;
@@ -1407,7 +1335,7 @@ let
     {
 
       # ----- Make apps follow my light colors -----
-      # Qt apps (Dolphin, KeePassXC and others) copy the GTK theme
+      # Qt apps (KeePassXC and others) copy the GTK theme
       qt = {
         enable = true;
         platformTheme.name = "gtk3";
@@ -1469,13 +1397,11 @@ let
       };
 
       # ----- Programs -----
-      programs.alacritty.enable = true;
       programs.bluetuith.enable = true;
       programs.bottom.enable = true;
       programs.btop.enable = true;
       programs.cava.enable = true;
       programs.discord.enable = true;
-      programs.element-desktop.enable = true;
       programs.fastfetch.enable = true;
       programs.fd.enable = true;
       programs.feh.enable = true;
@@ -1487,9 +1413,6 @@ let
       programs.jujutsu.enable = true;
       programs.keepassxc.enable = true;
       programs.lf.enable = true;
-      programs.libreoffice.enable = true;
-      programs.obsidian.enable = true;
-      programs.ranger.enable = true;
       programs.ripgrep.enable = true;
       programs.swappy.enable = true;
       programs.wiremix.enable = true;
@@ -1575,7 +1498,6 @@ let
     ];
 
     # ----- Programs -----
-    programs.thunderbird.enable = true;
     programs.obs-studio.enable = true;
     programs.wireshark.enable = true;
     programs.wireshark.package = pkgs.wireshark;
@@ -1595,7 +1517,6 @@ let
     services.usbmuxd.enable = true;
 
     programs.googleearth-pro.enable = true;
-    programs.organicmaps.enable = true;
     programs.stellarium.enable = true;
     programs.bottles.enable = true;
     programs.wine.enable = true;
@@ -1603,13 +1524,6 @@ let
     programs.libimobiledevice.enable = true;
     programs.ifuse.enable = true;
     programs.apfs-fuse.enable = true;
-    programs.vlc.enable = true;
-    programs.gimp.enable = true;
-    programs.darktable.enable = true;
-    programs.handbrake.enable = true;
-    programs.shotcut.enable = true;
-    programs.audacity.enable = true;
-    programs.musescore.enable = true;
     programs.lmms.enable = true;
     programs.spotify.enable = true;
     programs.freecad.enable = true;
@@ -1618,10 +1532,7 @@ let
     programs.calibre.enable = true;
     programs.anki.enable = true;
     programs.zathura.enable = true;
-    programs.signal-desktop.enable = true;
     programs.karere.enable = true;
-    programs.slack.enable = true;
-    programs.teams-for-linux.enable = true;
     programs.filezilla.enable = true;
     programs.remmina.enable = true;
     programs.reader.enable = true;
@@ -1639,7 +1550,6 @@ let
     programs.babashka.enable = true;
     programs.ueberzugpp.enable = true;
     programs.unrar.enable = true;
-    programs.qbittorrent.enable = true;
     programs.woomer.enable = true;
     programs.easyeffects.enable = true;
     programs.scrcpy.enable = true;
@@ -1652,7 +1562,6 @@ let
     programs.cowsay.enable = true;
     programs.lolcat.enable = true;
     programs.nitch.enable = true;
-    programs.onefetch.enable = true;
     programs.gum.enable = true;
     programs.duf.enable = true;
     programs.dysk.enable = true;
@@ -1670,13 +1579,27 @@ let
     programs.popsicle.enable = true;
     programs.pkg-config.enable = true;
     programs.nwg-look.enable = true;
-    programs.picard.enable = true;
-    programs.rhythmbox.enable = true;
-    programs.sox.enable = true;
     programs.ytmdl.enable = true;
     programs.v4l-utils.enable = true;
     programs.amfora.enable = true;
-    programs.zed-editor.enable = true;
+  };
+
+  shaonishosMoreStuff = { pkgs, ... }: {
+    programs.ladybird.enable = true; # open source
+    programs._1password-gui.enable = true;
+    programs._1password-gui.polkitPolicyOwners = [ "shaonishos" ];
+    programs.winbox.enable = true; # MikroTik routers
+
+    # Mac and Windows favourites
+    programs.todoist-electron.enable = true;
+    programs.ticktick.enable = true;
+    programs.morgen.enable = true; # calendar
+    programs.xmind.enable = true; # mind maps
+    programs.typora.enable = true;
+    programs.masterpdfeditor.enable = true;
+
+    programs.reaper.enable = true;
+    programs.postman.enable = true;
   };
 
   # Creates programs.<name>.enable for apps that have no switch of their own
@@ -1690,19 +1613,21 @@ let
     let
       names = lib.splitString " " (
         lib.concatStringsSep " " [
-          "googleearth-pro organicmaps stellarium bottles wine winetricks"
-          "libimobiledevice ifuse apfs-fuse gimp darktable handbrake shotcut"
-          "audacity musescore lmms spotify freecad scribus drawio calibre anki"
-          "zathura signal-desktop karere slack teams-for-linux filezilla remmina"
+          "googleearth-pro stellarium bottles wine winetricks"
+          "libimobiledevice ifuse apfs-fuse handbrake"
+          "lmms spotify freecad scribus drawio calibre anki"
+          "zathura karere filezilla remmina"
           "reader tokei bc rename pandoc markdownlint-cli2 psmisc watchexec entr"
-          "pv ansifilter qrencode babashka ueberzugpp unrar qbittorrent woomer"
+          "pv ansifilter qrencode babashka ueberzugpp unrar woomer"
           "easyeffects scrcpy android-tools loupe gnome-text-editor"
-          "gnome-calculator tldr cmatrix cowsay lolcat nitch onefetch gum duf"
+          "gnome-calculator tldr cmatrix cowsay lolcat nitch gum duf"
           "dysk gdu ncdu inxi lshw lm_sensors mesa-demos gping file-roller-app gedit"
-          "eog socat popsicle pkg-config nwg-look picard rhythmbox sox ytmdl"
-          "v4l-utils amfora fuzzel zed-editor"
-          "cargo vis dmidecode rar qpwgraph ffmpegthumbnailer blender blockbench celestia"
+          "eog socat popsicle pkg-config nwg-look ytmdl"
+          "v4l-utils amfora fuzzel"
+          "cargo vis dmidecode rar qpwgraph ffmpegthumbnailer blockbench celestia"
           "wordcraft photocraft deckcraft gridcraft rom comfyui mixxx bluej"
+          "reaper typora masterpdfeditor postman"
+          "todoist-electron ticktick xmind morgen"
         ]
       );
       special = {
@@ -1736,7 +1661,14 @@ let
           webapp-youtube-music = webapp "YouTube Music" "https://music.youtube.com";
           webapp-apple-music = webapp "Apple Music" "https://music.apple.com";
           webapp-gmail = webapp "Gmail" "https://mail.google.com";
-          webapp-proton-mail = webapp "Proton Mail" "https://mail.proton.me";
+          webapp-icloud = webapp "iCloud" "https://www.icloud.com";
+          webapp-pages = webapp "Pages" "https://www.icloud.com/pages";
+          webapp-keynote = webapp "Keynote" "https://www.icloud.com/keynote";
+          webapp-numbers = webapp "Numbers" "https://www.icloud.com/numbers";
+          webapp-apple-tv = webapp "Apple TV" "https://tv.apple.com";
+          webapp-microsoft-365 = webapp "Microsoft 365" "https://www.office.com";
+          webapp-outlook = webapp "Outlook" "https://outlook.live.com";
+          webapp-onedrive = webapp "OneDrive" "https://onedrive.live.com";
         };
       home.packages = [
         (pkgs.writeShellScriptBin "web-search" ''
@@ -1807,7 +1739,6 @@ let
       programs.rar.enable = true;
       programs.qpwgraph.enable = true;
       programs.ffmpegthumbnailer.enable = true;
-      programs.blender.enable = true;
       programs.blockbench.enable = true;
 
       # ----- Never go to sleep -----
@@ -2159,7 +2090,6 @@ let
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = "calc.desktop";
         "application/vnd.ms-powerpoint" = "impress.desktop";
         "application/vnd.openxmlformats-officedocument.presentationml.presentation" = "impress.desktop";
-        "x-scheme-handler/mailto" = "thunderbird.desktop";
       };
 
       # ===================== Shell history =====================
@@ -2394,15 +2324,6 @@ let
         ];
       };
 
-      # ===================== Privacy in Firefox =====================
-      programs.firefox.policies = {
-        DisableTelemetry = true;
-        DisableFirefoxStudies = true;
-        DisablePocket = true;
-        DontCheckDefaultBrowser = true;
-        OfferToSaveLogins = false;
-      };
-
       # ===================== Daily config backup =====================
       systemd.user.services.config-backup = {
         Unit.Description = "Copy the NixOS config to ~/Backups";
@@ -2448,14 +2369,10 @@ let
       unrar
 
       # apps
-      qbittorrent
       woomer
       easyeffects
       scrcpy
       android-tools
-      # heavy or special: remove the # on what you want
-      # blender krita pinta obs-studio thunderbird mission-center
-      # zed-editor opencode uv bun python3 jdk21 gdb ccache gnumake
       # ghidra jadx nmap mitmproxy android-tools
     ];
 
@@ -2502,16 +2419,6 @@ let
     # find phones and speakers on your Wi-Fi
     networking.firewall.allowedTCPPorts = [ 57621 ];
     networking.firewall.allowedUDPPorts = [ 5353 ];
-  };
-
-  # ===== Extra programs: Dolphin, tools, screenshots, Affinity =====
-  shaonishosFriendPrograms = { pkgs, ... }: {
-    # fixes Dolphin's "Open With" menu outside KDE
-    environment.etc."xdg/menus/applications.menu".source =
-      "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
-
-    nixpkgs.overlays = [ inputs.affinity-nix.overlays.default ];
-
   };
 
   # ===== ytdl: download a video and re-encode it =====
@@ -2999,9 +2906,9 @@ in
     shaonishosJar
     shaonishosBuddy
     shaonishosSpotify
-    shaonishosFriendPrograms
     shaonishosYtdl
     shaonishosKeys
+    shaonishosMoreStuff
   ];
 
   # ===== Nix =====
@@ -3410,7 +3317,6 @@ in
             window-rule = {
               _children = [
                 { match._props.app-id = "^google-chrome"; }
-                { match._props.app-id = "^firefox"; }
                 { match._props.app-id = "^mpv$"; }
                 { match._props.app-id = "^imv$"; }
               ];
@@ -4386,7 +4292,6 @@ in
 #  [ G ]
 # GameMode to optimise system performance on demand
 # programs.gamemode.enable = true;
-# gamescope, the SteamOS session compositing window manager
 # programs.gamescope.enable = true;
 # Geary, a Mail client for GNOME
 # programs.geary.enable = true;
@@ -4566,8 +4471,6 @@ in
 # programs.sniffnet.enable = true;
 # Solaar, the open source driver for Logitech devices
 # programs.solaar.enable = true;
-# steam
-# programs.steam.enable = true;
 # StreamController
 # programs.streamcontroller.enable = true;
 # streamdeck-ui
@@ -4812,7 +4715,6 @@ in
 # services.bitwarden-directory-connector-cli.enable = true;
 # Blackfire profiler agent
 # services.blackfire-agent.enable = true;
-# Blendfarm, a render farm management software for Blender
 # services.blendfarm.enable = true;
 # blocky, a fast and lightweight DNS proxy as ad-blocker for local network with many feature
 # services.blocky.enable = true;
@@ -5198,8 +5100,6 @@ in
 # services.firefly-iii.enable = true;
 # Firefly III Data Importer
 # services.firefly-iii-data-importer.enable = true;
-# the Firefox Sync storage service
-# services.firefox-syncserver.enable = true;
 # FireQOS
 # services.fireqos.enable = true;
 # FirewallD
@@ -5346,7 +5246,6 @@ in
 # services.godns.enable = true;
 # goeland, an alternative to rss2email
 # services.goeland.enable = true;
-# Lightweight selfhosted Firefox Send alternative without public upload
 # services.gokapi.enable = true;
 # Gollum, a git-powered wiki service
 # services.gollum.enable = true;
@@ -5840,9 +5739,6 @@ in
 # services.mautrix-meta.enable = true;
 # mautrix-signal, a Matrix-Signal puppeting bridge
 # services.mautrix-signal.enable = true;
-# Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge
-# services.mautrix-telegram.enable = true;
-# mautrix-whatsapp, a Matrix-WhatsApp puppeting bridge
 # services.mautrix-whatsapp.enable = true;
 # mbpfan, fan controller daemon for Apple Macs and MacBooks
 # services.mbpfan.enable = true;
@@ -6362,8 +6258,6 @@ in
 # services.prometheus.sachet.enable = true;
 # XMPP Web hook service for Alertmanager
 # services.prometheus.xmpp-alerts.enable = true;
-# protonmail bridge
-# services.protonmail-bridge.enable = true;
 # Prowlarr, an indexer manager/proxy for Torrent trackers and Usenet indexers
 # services.prowlarr.enable = true;
 # the public-inbox mail archiver
@@ -6376,10 +6270,6 @@ in
 # services.pyroscope.enable = true;
 #
 #  [ Q ]
-# qbit-manage
-# services.qbit-manage.enable = true;
-# qbittorrent, BitTorrent client
-# services.qbittorrent.enable = true;
 # Vector Search Engine for the next generation of AI applications
 # services.qdrant.enable = true;
 # Quake 3 dedicated server
@@ -6474,8 +6364,6 @@ in
 # services.routedns.enable = true;
 # Routinator 3000
 # services.routinator.enable = true;
-# rqbit BitTorrent daemon
-# services.rqbit.enable = true;
 # user-space rshim driver for the BlueField SoC
 # services.rshim.enable = true;
 # rsnapshot backups
@@ -7372,8 +7260,6 @@ in
 # programs.fabric-ai.enable = true;
 # Feedr, a feature-rich terminal-based RSS/Atom feed reader written in Rust
 # programs.feedr.enable = true;
-# Progressive Web Apps for Firefox
-# programs.firefoxpwa.enable = true;
 # enable the bind
 # programs.fish.enable = true;
 # FlashSpace workspace manager for macOS
@@ -8220,10 +8106,6 @@ in
 # services.polybar.enable = true;
 # the Upower-powered power alertd
 # services.poweralertd.enable = true;
-# Proton Pass as a SSH agent
-# services.proton-pass-agent.enable = true;
-# ProtonMail Bridge
-# services.protonmail-bridge.enable = true;
 # Profile-sync-daemon service
 # services.psd.enable = true;
 # Pueue, CLI process scheduler and manager
@@ -8738,12 +8620,6 @@ in
 # Your Beat Saber Assistant
 #   web: https://github.com/Zagrios/bs-manager
 # bs-manager
-# Integrated platform for performing security testing of web applications
-#   web: https://portswigger.net/burp/
-# burpsuite
-# Simplified buttplug.io API for when JSON is infeasible
-#   web: https://github.com/runtime-shady-backroom/buttplug-lite
-# buttplug-lite
 # Lightweight user-friendly Java/Android Bytecode Viewer, Decompiler & More
 #   web: https://bytecodeviewer.com
 # bytecode-viewer
@@ -9899,9 +9775,6 @@ in
 # Low level GameBoy, GameBoy Color, Game Boy Advance, and DS emulator
 #   web: https://github.com/skylersaleh/SkyEmu
 # skyemu
-# Unofficial Slack desktop client for arm64 Linux
-#   web: https://github.com/andirsun/Slacky
-# slacky
 # App for facilitating full-body tracking in virtual reality
 #   web: https://slimevr.dev
 # slimevr
@@ -10400,18 +10273,6 @@ in
 
 #  ################  USER settings (399)  ################
 
-# ---------------- programs.alacritty ----------------
-# Turn on: Alacritty
-# programs.alacritty.enable = ...;
-# Which package to use
-# programs.alacritty.package = ...;
-# Configuration written to $XDG_CONFIG_HOME/alacritty/alacritty.toml
-# programs.alacritty.settings = ...;
-# A theme from the alacritty-theme(https://github.com/alacritty/alacritty-theme) repositor
-# programs.alacritty.theme = ...;
-# Which package to use
-# programs.alacritty.themePackage = ...;
-
 # ---------------- programs.amfora ----------------
 # Bookmarks file for amfora
 # programs.amfora.bookmarks = ...;
@@ -10810,14 +10671,6 @@ in
 # An attribute set of lf settings
 # programs.lf.settings = ...;
 
-# ---------------- programs.libreoffice ----------------
-# Turn on: LibreOffice, a comprehensive office suite
-# programs.libreoffice.enable = ...;
-# Which package to use
-# programs.libreoffice.package = ...;
-# Configuration written to $XDG_CONFIG_HOME/
-# programs.libreoffice.settings = ...;
-
 # ---------------- programs.mpv ----------------
 # Input configuration written to $XDG_CONFIG_HOME/mpv/input.conf
 # programs.mpv.bindings = ...;
@@ -11017,28 +10870,6 @@ in
 # programs.swappy.package = ...;
 # Configuration settings for swappy
 # programs.swappy.settings = ...;
-
-# ---------------- programs.thunderbird ----------------
-# Turn on: Thunderbird
-# programs.thunderbird.enable = ...;
-# Resulting Thunderbird package
-# programs.thunderbird.finalPackage = ...;
-# Thunderbird language packs to install and activate through enterprise policies
-# programs.thunderbird.languagePacks = ...;
-# Additional packages containing native messaging hosts that should be made available to T
-# programs.thunderbird.nativeMessagingHosts = ...;
-# Which package to use
-# programs.thunderbird.package = ...;
-# Thunderbird enterprise policies
-# programs.thunderbird.policies = ...;
-# profile version, set null for nix-darwin
-# programs.thunderbird.profileVersion = ...;
-# Attribute set of Thunderbird profiles
-# programs.thunderbird.profiles = ...;
-# Upstream release version used to fetch language packs from releases.mozilla.org
-# programs.thunderbird.release = ...;
-# Attribute set of Thunderbird preferences to be added to all profiles
-# programs.thunderbird.settings = ...;
 
 # ---------------- programs.tmux ----------------
 # Resize the window to the size of the smallest session for which it is the current window
@@ -11408,30 +11239,6 @@ in
 # Which package to use
 # programs.evince.package = ...;
 
-# ---------------- programs.firefox ----------------
-# AutoConfig files can be used to set and lock preferences that are not covered by the pol
-# programs.firefox.autoConfig = ...;
-# AutoConfig files can be used to set and lock preferences that are not covered by the pol
-# programs.firefox.autoConfigFiles = ...;
-# Turn on: the Firefox web browser
-# programs.firefox.enable = ...;
-# Resulting customized Firefox package
-# programs.firefox.finalPackage = ...;
-# The language packs to install
-# programs.firefox.languagePacks = ...;
-# Additional packages containing native messaging hosts that should be made available to F
-# programs.firefox.nativeMessagingHosts.packages = ...;
-# Firefox package to use
-# programs.firefox.package = ...;
-# Group policies to install
-# programs.firefox.policies = ...;
-# Preferences to set from about:config
-# programs.firefox.preferences = ...;
-# The status of firefox.preferences
-# programs.firefox.preferencesStatus = ...;
-# Arguments to pass to Firefox wrapper
-# programs.firefox.wrapperConfig = ...;
-
 # ---------------- programs.fzf ----------------
 # Turn on: fuzzy completion with fzf
 # programs.fzf.fuzzyCompletion = ...;
@@ -11691,20 +11498,6 @@ in
 # programs.starship.presets = ...;
 # Configuration included in starship.toml
 # programs.starship.settings = ...;
-
-# ---------------- programs.thunderbird ----------------
-# Turn on: Thunderbird mail client
-# programs.thunderbird.enable = ...;
-# The language packs to install
-# programs.thunderbird.languagePacks = ...;
-# Which package to use
-# programs.thunderbird.package = ...;
-# Group policies to install
-# programs.thunderbird.policies = ...;
-# Preferences to set from about:config
-# programs.thunderbird.preferences = ...;
-# The status of thunderbird.preferences
-# programs.thunderbird.preferencesStatus = ...;
 
 # ---------------- programs.tmux ----------------
 # Resize the window to the size of the smallest session for which it is the current window
