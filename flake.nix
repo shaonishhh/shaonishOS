@@ -9,6 +9,8 @@
     };
     # Noctalia's file manager (keeps its own tested nixpkgs)
     luciole.url = "github:noctalia-dev/luciole/v1.3.0";
+    # screen zoom (Alt + scroll)
+
     nixvim.url = "git+https://github.com/nix-community/nixvim?ref=nixos-26.11&shallow=1";
     nix-index-database = {
       url = "git+https://github.com/nix-community/nix-index-database?ref=main&shallow=1";
@@ -23,8 +25,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixtopsy.url = "github:amaanq/nixtopsy";
-    # Affinity design apps
-    affinity-nix.url = "github:mrshmllow/affinity-nix";
     yaziline = {
       url = "github:onelocked/yaziline.yazi/1affbc840537f9d290f8ebadae81618024fd57b5";
       flake = false;
@@ -37,6 +37,7 @@
       url = "github:Amansingh-afk/milli.nvim";
       flake = false;
     };
+
   };
 
   outputs =
