@@ -143,7 +143,6 @@ let
     environment.systemPackages = [
       pkgs.ddcutil
       pkgs.dix
-      pkgs.xwayland-satellite # lets X11 apps run on Niri
     ];
 
     # USB drives (mounted under /run/media/shaonishos)
@@ -202,14 +201,22 @@ let
         inherit text fg;
       };
 
-      yaziToggle = pkgs.writeShellScriptBin "yazi-toggle" ''
-        id=$(niri msg --json windows | ${lib.getExe pkgs.jq} -r 'map(select(.app_id=="yazi-explorer"))[0].id // empty')
-        if [ -n "$id" ]; then
-          niri msg action close-window --id "$id"
-        else
-          exec kitty --class=yazi-explorer -e yazi "$HOME"
-        fi
-      '';
+
+      # nixtopsy: the author's ready-made binary, only re-pointed at system libraries
+      nixtopsyBin = pkgs.stdenvNoCC.mkDerivation {
+        pname = "nixtopsy";
+        version = "0.2.0";
+        # builtins.fetchurl, because the binary mentions store paths and pkgs.fetchurl rejects that
+        src = builtins.fetchurl {
+          url = "https://github.com/amaanq/nixtopsy/releases/download/v0.2.0/nixtopsy-linux-amd64";
+          sha256 = "d4cb662fc938964d56cfc5252bb596a87f60b355fab8852b9313d69297668dc3";
+        };
+        dontUnpack = true;
+        dontStrip = true;
+        nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+        buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+        installPhase = "install -Dm755 $src $out/bin/nixtopsy";
+      };
 
       mpvi = pkgs.writeShellScriptBin "mpvi" ''
         MPV_HOME="$HOME/.config/mpvi" exec ${lib.getExe pkgs.mpv} "$@"
@@ -233,15 +240,6 @@ let
         done
         exec ${pkgs.ddcutil}/bin/ddcutil "''${args[@]}"
       '';
-      floatRule = id: w: h: {
-        window-rule = {
-          match._props.app-id = "^${id}$";
-          open-floating = true;
-          opacity = 1.0;
-          default-column-width.fixed = w;
-          default-window-height.fixed = h;
-        };
-      };
     in
     {
       home.packages =
@@ -257,7 +255,9 @@ let
           drift
           pond
           neo
-          (gnuplot.override { withQt = true; })
+          # NEEDS-BUILD, switched off:
+          # (gnuplot.override { withQt = true; })
+          gnuplot_qt
           libnotify
           just
           sd
@@ -268,9 +268,12 @@ let
           wpgtk
         ])
         ++ [
-          inputs.pixprint.packages.${system}.default
-          inputs.rsakura.packages.${system}.default
-          inputs.nixtopsy.packages.${system}.nixtopsy
+          # NEEDS-BUILD, switched off:
+          # inputs.pixprint.packages.${system}.default
+          # inputs.rsakura.packages.${system}.default
+          # NEEDS-BUILD, switched off:
+          # inputs.nixtopsy.packages.${system}.nixtopsy
+          nixtopsyBin
           mpvi
         ];
 
@@ -287,21 +290,7 @@ let
         nshell() { local p="$1"; shift; nix shell "nixpkgs#$p" "$@"; }
       '';
 
-      # ----- Niri: Yazi toggle, brightness keys, floating TUI windows -----
-      wayland.windowManager.niri.settings = {
-        binds = {
-          "Mod+Y".spawn = "${lib.getExe yaziToggle}";
-          "XF86MonBrightnessUp".spawn-sh = "noctalia msg brightness-up";
-          "XF86MonBrightnessDown".spawn-sh = "noctalia msg brightness-down";
-          "Mod+Alt+Up".spawn-sh = "noctalia msg brightness-up";
-          "Mod+Alt+Down".spawn-sh = "noctalia msg brightness-down";
-        };
-        _children = lib.mkAfter [
-          (floatRule "yazi-explorer" 1700 1100)
-          (floatRule "wiremix" 1000 600)
-          (floatRule "bluetuith" 1200 600)
-        ];
-      };
+      # ----- Floating TUI apps -----
 
       xdg.desktopEntries = {
         wiremix-tui = {
@@ -408,16 +397,17 @@ let
       programs.eza = {
         enable = true;
         enableZshIntegration = false; # keeps your own ls alias
-        package = pkgs.eza.overrideAttrs (o: {
-          doCheck = false;
-          patches = (o.patches or [ ]) ++ [
-            (pkgs.fetchpatch {
-              name = "eza-custom-icons";
-              url = "https://gist.githubusercontent.com/preprocessor/e118a8826eab364a16bb8727c03556a9/raw/e072dd188f464f86eb12610f3619fe273fce4bc2/eza-custom-icons.patch";
-              hash = "sha256-UxzwkDL+V6vMJr0UnFTJbGBhocDVX30hInVyP+xZbA4=";
-            })
-          ];
-        });
+        # NEEDS-BUILD, switched off:
+        # package = pkgs.eza.overrideAttrs (o: {
+        #   doCheck = false;
+        #   patches = (o.patches or [ ]) ++ [
+        #     (pkgs.fetchpatch {
+        #       name = "eza-custom-icons";
+        #       url = "https://gist.githubusercontent.com/preprocessor/e118a8826eab364a16bb8727c03556a9/raw/e072dd188f464f86eb12610f3619fe273fce4bc2/eza-custom-icons.patch";
+        #       hash = "sha256-UxzwkDL+V6vMJr0UnFTJbGBhocDVX30hInVyP+xZbA4=";
+        #     })
+        #   ];
+        # });
         theme = with k; {
           colourful = true;
           filekinds = {
@@ -1236,10 +1226,12 @@ let
       pkgs.noto-fonts # draws Bangla letters
     ];
     i18n.inputMethod.fcitx5.addons = [
-      (pkgs.openbangla-keyboard.override {
-        withFcitx5Support = true;
-        withIbusSupport = false;
-      })
+      # NEEDS-BUILD, switched off:
+      # (pkgs.openbangla-keyboard.override {
+      #   withFcitx5Support = true;
+      #   withIbusSupport = false;
+      # })
+      pkgs.fcitx5-openbangla-keyboard
     ];
     i18n.inputMethod.fcitx5.settings.inputMethod = {
       "Groups/0" = {
@@ -1284,9 +1276,11 @@ let
     services.smartd.enable = true; # watches drive health
     services.tumbler.enable = true; # thumbnails for files
     nix.settings.download-buffer-size = 250000000;
-    nix.settings.extra-substituters = [ "https://cache.forall.systems" ];
+    nix.settings.extra-substituters = [ "https://cache.forall.systems"
+      "https://noctalia.cachix.org" ];
     nix.settings.extra-trusted-public-keys = [
       "cache.forall.systems:5PmD7QO4MSF8YgyRZtkSGXRDo96H3bybIf2SsQh8ScI="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
 
     # ----- Flatpak app store -----
@@ -1388,12 +1382,6 @@ let
       '';
 
       # ----- Language keys -----
-      wayland.windowManager.niri.settings.binds = {
-        "Mod+Alt+Space" = run "next";
-        "Mod+Alt+E" = run "keyboard-us";
-        "Mod+Alt+B" = run "openbangla";
-        "Mod+Alt+J" = run "mozc";
-      };
 
       # ----- Programs -----
       programs.bluetuith.enable = true;
@@ -1726,7 +1714,6 @@ let
         '')
       ];
 
-      wayland.windowManager.niri.settings.binds."Mod+Alt+W".spawn = "web-search";
     };
 
   shaonishosJar =
@@ -1938,18 +1925,19 @@ let
       # My desktop keys
 
       ## Apps and tools
-      - Mod+Space       launcher
-      - Mod+Comma       settings
-      - Mod+Shift+4     screenshot
-      - Mod+Alt+W       web search menu
-      - Mod+Shift+T     see-through on or off for one window
+      - Super+Space       launcher
+      - Super+Comma       settings
+      - Super+Shift+4     screenshot
+      - Super+Alt+W       web search menu
+      - Super+Z         live zoom on or off
+      - Super+Y         Yazi open or close
 
       ## Typing languages
       - Ctrl+Space      switch typing on or off
-      - Mod+Alt+Space   next language
-      - Mod+Alt+E       English
-      - Mod+Alt+B       Bangla
-      - Mod+Alt+J       Japanese
+      - Super+Alt+Space   next language
+      - Super+Alt+E       English
+      - Super+Alt+B       Bangla
+      - Super+Alt+J       Japanese
 
       ## Sound wave in the bar
       - left click      media panel
@@ -2467,7 +2455,7 @@ let
     ];
   };
 
-  # ===== Keys: frosted keybinding cheat sheet (Mod+/) =====
+  # ===== Keys: frosted keybinding cheat sheet (Super+/) =====
   shaonishosKeys =
     { pkgs, ... }:
     let
@@ -2529,8 +2517,8 @@ let
             "Send window to workspace down / up"
           ]
           [
-            "Alt Scroll"
-            "Zoom screen (Alt middle click: off)"
+            "Super Z"
+            "Zoom screen"
           ]
           [
             "Super R"
@@ -2538,7 +2526,7 @@ let
           ]
           [
             "Super F"
-            "Maximize column"
+            "Full width"
           ]
           [
             "Super M"
@@ -2562,15 +2550,15 @@ let
           ]
           [
             "Super W"
-            "Tabbed column"
+            "Wallpaper"
           ]
           [
             "Super - / ="
             "Narrower / wider"
           ]
           [
-            "Super Shift T"
-            "Solid / glass window"
+            "Super Shift X / C"
+            "Zoom in / out"
           ]
         ])
         (g "Workspaces" [
@@ -2610,11 +2598,11 @@ let
           ]
           [
             "Super Shift E"
-            "Quit Niri"
+            "Quit Mango"
           ]
           [
             "Super Shift P"
-            "Screens off"
+            "Colour picker"
           ]
           [
             "Super Shift 3"
@@ -2888,38 +2876,9 @@ let
     {
       home-manager.users.shaonishos = {
         home.packages = [ keys ];
-        wayland.windowManager.niri.settings = {
-          binds."Mod+Slash".spawn = "${keys}/bin/keys";
-          _children = [
-            {
-              layer-rule = {
-                match._props.namespace = "^keycheat$";
-                geometry-corner-radius = 26;
-                background-effect = {
-                  blur = true;
-                  xray = false;
-                };
-              };
-            }
-          ];
-        };
       };
     };
 
-  # ===== Screen zoom: Alt + scroll (disabled) =====
-  shaonishosZoom = _: {
-    home-manager.users.shaonishos.wayland.windowManager.niri.settings.binds = {
-      "Alt+WheelScrollUp" = {
-        _props.cooldown-ms = 40;
-        spawn-sh = "true";
-      };
-      "Alt+WheelScrollDown" = {
-        _props.cooldown-ms = 40;
-        spawn-sh = "true";
-      };
-      "Alt+MouseMiddle".spawn-sh = "true";
-    };
-  };
 
   # ===== Copied in from y-jar/nix-config =====
   # screen-zoom.patch (gzip + base64)
@@ -3278,7 +3237,7 @@ exeoP/4drP69YN0Nq1eAoXuo77MvARQk9hfb5/Y/5rfcFqQVAAA=
 #!/usr/bin/env bash
 # shaonishos-shot wayland screenshot tool (grim + slurp + swayimg)
 # Usage: shaonishos-shot [region|screen|window]
-# Saves to ~/Pictures/Screenshots with a date/timestamp filename (matches niri's path).
+# Saves to ~/Pictures/Screenshots with a date/timestamp filename.
 # Also copies the shot to the clipboard (via wl-copy).
 set -eu
 
@@ -3760,6 +3719,11 @@ echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
         ${pkgs.wl-clipboard}/bin/wl-copy --type image/png < "$file"
       '';
 
+      # Super+Y opens Yazi, pressing it again closes it
+      wmYazi = pkgs.writeShellScriptBin "yazi-toggle" ''
+        ${pkgs.procps}/bin/pkill -f 'class=[y]azi-explorer' || exec kitty --class=yazi-explorer -e yazi "$HOME"
+      '';
+
       wmLang = pkgs.writeShellScriptBin "wm-lang" ''
         im="$1"
         if [ "$im" = next ]; then
@@ -3769,8 +3733,13 @@ echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
             *) im=keyboard-us ;;
           esac
         fi
+        case "$im" in
+          openbangla) name="বাংলা (OpenBangla)" ;;
+          mozc) name="日本語 (Japanese)" ;;
+          *) name="English (US)" ;;
+        esac
         fcitx5-remote -s "$im"
-        ${pkgs.libnotify}/bin/notify-send -t 1500 "Keyboard" "$im"
+        ${pkgs.libnotify}/bin/notify-send -t 1500 -h string:x-canonical-private-synchronous:lang "Keyboard" "$name"
       '';
 
       wlrPortal = {
@@ -3948,7 +3917,7 @@ echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
         bind=SUPER,t,spawn,kitty
         bind=SUPER,b,spawn,google-chrome-stable
         bind=SUPER,e,spawn,luciole
-        bind=SUPER,y,spawn_shell,kitty --class=yazi-explorer -e yazi "$HOME"
+        bind=SUPER,y,spawn,yazi-toggle
         bind=SUPER+ALT,w,spawn,web-search
         bind=SUPER,slash,spawn,keys
         bind=SUPER+SHIFT,p,spawn,hyprpicker -a
@@ -3991,6 +3960,7 @@ echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
         # windows
         bind=SUPER,q,killclient
         bind=SUPER,o,toggleoverview
+        bind=SUPER+ALT,z,spawn,woomer
         bind=SUPER,Tab,switcher,all_next
         bind=ALT,Tab,switcher,all_next
         bind=SUPER+ALT,Tab,togglejump
@@ -4176,6 +4146,7 @@ echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
 
     in
     {
+      # Built from source on purpose, for live zoom
       imports = [ shaonishosMangoZoom ];
       programs.mango.enable = true;
 
@@ -4183,6 +4154,7 @@ echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
         wmSession
         wmShot
         wmLang
+        wmYazi
         pkgs.playerctl
         pkgs.hyprpicker
       ];
@@ -4308,7 +4280,6 @@ in
     shaonishosSpotify
     shaonishosYtdl
     shaonishosKeys
-    shaonishosZoom
     shaonishosMoreStuff
     shaonishosWMs
     shaonishosMangoScripts
@@ -4444,9 +4415,11 @@ in
     };
   };
 
-  # ===== Niri =====
-  programs.niri.enable = true;
-  programs.niri.useNautilus = false;
+  # ===== Desktop services (keyring, polkit, dconf) =====
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+  security.polkit.enable = true;
+  programs.dconf.enable = true;
 
   # Luciole as the Open / Save dialog for apps
   xdg.portal = {
@@ -4454,7 +4427,6 @@ in
       luciole
       pkgs.xdg-desktop-portal-gtk
     ];
-    config.niri = portalChoice;
   };
   environment.sessionVariables.GTK_USE_PORTAL = "1";
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
@@ -4656,154 +4628,6 @@ in
       shaonishosScripts
     ];
 
-    # ----- Niri: floating windows, rounded corners, frosted glass -----
-    wayland.windowManager.niri = {
-      enable = true;
-      enableDefaultConfig = true; # keeps Niri's standard keybinds
-      settings = {
-        spawn-at-startup = "noctalia";
-        debug.honor-xdg-activation-with-invalid-serial = { };
-        prefer-no-csd = { }; # no title bars
-
-        blur = {
-          passes = 5; # strongest frost; lower to 3 if it lags
-          offset = 5;
-          noise = 0.03;
-          saturation = 2.0;
-        };
-
-        cursor = {
-          xcursor-theme = "WhiteSur-cursors";
-          xcursor-size = 24;
-        };
-
-        layout = {
-          gaps = 6;
-          default-column-width.proportion = 1.0; # a window fills the screen
-          background-color = c.beige;
-          focus-ring.off = { };
-          border = {
-            on = { };
-            width = 3;
-            active-color = c.black;
-            inactive-color = "#8a8a8a";
-          };
-          shadow.off = { };
-        };
-
-        overview.backdrop-color = c.silver;
-        hotkey-overlay.skip-at-startup = { };
-        screenshot-path = "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png";
-
-        _children = [
-          # slightly rounded corners
-          {
-            window-rule = {
-              geometry-corner-radius = 8;
-              clip-to-geometry = true;
-              draw-border-with-background = false;
-            };
-          }
-          # true colors everywhere; blur only shows behind apps that are
-          # transparent themselves (kitty, Luciole)
-          {
-            window-rule = {
-              opacity = 1.0;
-              background-effect = {
-                blur = true;
-                xray = false;
-              };
-            };
-          }
-
-          # browsers, pictures and videos show true colors
-          {
-            window-rule = {
-              _children = [
-                { match._props.app-id = "^google-chrome"; }
-                { match._props.app-id = "^mpv$"; }
-                { match._props.app-id = "^imv$"; }
-              ];
-              opacity = 1.0;
-            };
-          }
-
-          # Luciole sets its own transparency, niri blurs behind it
-          {
-            window-rule = {
-              match._props.app-id = "^dev\\.noctalia\\.[Ll]uciole";
-              opacity = 1.0;
-            };
-          }
-          # Noctalia's settings window floats
-          {
-            window-rule = {
-              match._props.app-id = "^dev\\.noctalia\\.Noctalia$";
-              open-floating = true;
-            };
-          }
-          # kitty sets its own transparency, so keep its text solid
-          {
-            window-rule = {
-              match._props.app-id = "^kitty$";
-              opacity = 1.0;
-            };
-          }
-          # menu bar and panels blur the windows behind them
-          {
-            layer-rule = {
-              match._props.namespace = "^noctalia-(bar|panel|attached-panel|notification|osd|window-switcher)";
-              background-effect.xray = false;
-            };
-          }
-        ];
-
-        binds = {
-          # app launcher
-          "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
-          # apps
-          "Mod+Return".spawn = "kitty";
-          "Mod+B".spawn = "google-chrome-stable";
-          "Mod+E".spawn = "luciole";
-          # windows (Mod+Tab switches, Mod+O is Mission Control, Mod+M maximizes)
-          "Mod+Q".close-window = { };
-          "Mod+Shift+T".toggle-window-rule-opacity = { }; # solid window for videos
-          # H/L: side by side, then next monitor. J/K: stacked, then next workspace
-          "Mod+H".focus-column-or-monitor-left = { };
-          "Mod+L".focus-column-or-monitor-right = { };
-          "Mod+J".focus-window-or-workspace-down = { };
-          "Mod+K".focus-window-or-workspace-up = { };
-          "Mod+Left".focus-column-or-monitor-left = { };
-          "Mod+Right".focus-column-or-monitor-right = { };
-          "Mod+Down".focus-window-or-workspace-down = { };
-          "Mod+Up".focus-window-or-workspace-up = { };
-          # Add Ctrl to move the window the same way
-          "Mod+Ctrl+H".move-column-left-or-to-monitor-left = { };
-          "Mod+Ctrl+L".move-column-right-or-to-monitor-right = { };
-          "Mod+Ctrl+J".move-window-down-or-to-workspace-down = { };
-          "Mod+Ctrl+K".move-window-up-or-to-workspace-up = { };
-          "Mod+Ctrl+Left".move-column-left-or-to-monitor-left = { };
-          "Mod+Ctrl+Right".move-column-right-or-to-monitor-right = { };
-          "Mod+Ctrl+Down".move-window-down-or-to-workspace-down = { };
-          "Mod+Ctrl+Up".move-window-up-or-to-workspace-up = { };
-          # Add Shift to send the window left / right, or to the next workspace
-          "Mod+Shift+H".move-column-left-or-to-monitor-left = { };
-          "Mod+Shift+L".move-column-right-or-to-monitor-right = { };
-          "Mod+Shift+J".move-window-to-workspace-down = { };
-          "Mod+Shift+K".move-window-to-workspace-up = { };
-          # Your windows open full width. Mod+R cycles widths, Mod+[ and Mod+] stack or unstack
-          # system
-          "Mod+S".spawn-sh = "noctalia msg panel-toggle control-center";
-          "Mod+Comma".spawn-sh = "noctalia msg settings-toggle";
-          "Mod+Ctrl+Q".spawn-sh = "noctalia msg session lock";
-          "Mod+Shift+3".screenshot-screen = { };
-          "Mod+Shift+4".screenshot = { };
-          "XF86AudioRaiseVolume".spawn-sh = "noctalia msg volume-up";
-          "XF86AudioLowerVolume".spawn-sh = "noctalia msg volume-down";
-          "XF86AudioMute".spawn-sh = "noctalia msg volume-mute";
-        };
-      };
-    };
 
     # ----- Luciole as default file manager and file picker -----
     xdg.portal = {
@@ -4811,7 +4635,6 @@ in
         luciole
         pkgs.xdg-desktop-portal-gtk
       ];
-      config.niri = portalChoice;
     };
 
     # ----- Luciole: light theme with frosted glass -----

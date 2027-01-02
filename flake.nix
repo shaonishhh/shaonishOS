@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Noctalia's file manager (keeps its own tested nixpkgs)
-    luciole.url = "github:noctalia-dev/luciole/v1.3.0";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     # screen zoom (Alt + scroll)
 
     nixvim.url = "git+https://github.com/nix-community/nixvim?ref=nixos-26.11&shallow=1";
