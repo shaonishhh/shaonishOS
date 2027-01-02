@@ -2921,6 +2921,819 @@ let
     };
   };
 
+  # ===== Copied in from y-jar/nix-config =====
+  # screen-zoom.patch (gzip + base64)
+  herZoomPatch = ''
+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
+  '';
+
+  # switcher-warp.patch (gzip + base64)
+  herWarpPatch = ''
+H4sIAAAAAAAC/31T226jMBB9Dl8x6korCLdGoWn3VmW1H2I5xoC14EH2EFpV/fcdLq2qahMezHDm
+zPFwxi5NVUGa1oZA5t6p3I+GVKPde5ApOF3KBMaW+gmqcl8q+XCXZWWhVHV3r2B3e3soiiBN08u6
+QRzHV7SPR0iL5ABxkdzD8RjAF2NVO5Qabjppa8x5lbXOVWu0pay5ucjo0BpCd41Chlqddtp7/kpP
+cibHn8nG9gPlPRpL+pPcT6+01dVTTs+99vnYOjEjWfP4kcX4B4Zs+0aKDktTGe3EeXeVrbBFJ5aG
+O/7llT/5tD88TE7tD9+S3Y7NgjOaEt7M5MquMyQWp8I/8wu2pCJ4CWCzWXBxNnoUaMVqV/g1/O3q
+6CUbDPyCWpMgWXtRGefnMCSVPk5Q9JoAuUEnk9b8AMCUZKElE/3g1LpLhWrwXJvAjuF4k2+hk9wm
+UKMBeXEwU6CX1HgIT3zGMmavY1bRd2jQooNRul6owXmOPbISbMG32PfPq0CJ2oNFAk9atit4kuov
+EM67jSyNIwx8iN0MeJKtXpRW4R69IYMWnKkbviMVDx5kSynJUwbbnMmmglChrUydTS0thREnNutB
+EXOnhG/+s+/sx2sAwX/HFE7gNJl//u4PgpwDAAA=
+  '';
+
+  # stream-privacy.patch (gzip + base64)
+  herPrivacyPatch = ''
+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
+OBgoC6TIHNT6TbAfg7snw/H/AAFDZeMaZQAA
+  '';
+
+  # wlroots-capture-privacy.patch (gzip + base64)
+  herWlrootsPatch = ''
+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
+  '';
+
+  # shaonishos-shot.sh
+  shaonishosShotScript = ''
+#!/usr/bin/env bash
+# shaonishos-shot wayland screenshot tool (grim + slurp + swayimg)
+# Usage: shaonishos-shot [region|screen|window]
+# Saves to ~/Pictures/Screenshots with a date/timestamp filename (matches niri's path).
+# Also copies the shot to the clipboard (via wl-copy).
+set -eu
+
+# Single instance: spamming the bind must not stack freeze overlays and slurp
+# dim layers. Re-exec under `flock -o` so no descendant can inherit the lock
+# fd; wl-copy forks a daemon that would otherwise hold it after we exit.
+lock="''${XDG_RUNTIME_DIR:-/tmp}/shaonishos-shot.lock"
+if [ "''${SHAONISHOS_SHOT_LOCKED:-0}" != 1 ] && command -v flock >/dev/null 2>&1; then
+  SHAONISHOS_SHOT_LOCKED=1 exec flock -n -o "$lock" bash "$0" "$@"
+fi
+
+SHOT_DIR="$HOME/Pictures/Screenshots"
+mkdir -p "$SHOT_DIR"
+TS="$(date +'%Y-%m-%d_%H-%M-%S')"
+OUT="$SHOT_DIR/shot_''${TS}.png"
+
+mode="''${1:-region}"
+freeze=""
+viewer=""
+
+stop_viewer() {
+  if [ -n "$viewer" ]; then
+    kill "$viewer" 2>/dev/null || true
+    wait "$viewer" 2>/dev/null || true
+    viewer=""
+  fi
+}
+
+cleanup_freeze() {
+  stop_viewer
+  if [ -n "$freeze" ]; then
+    rm -f "$freeze"
+    freeze=""
+  fi
+}
+
+# Drag a region on the live screen and capture it directly (legacy path).
+live_region() {
+  local geo
+  # transparent outline (no blue border), dimmed backdrop; settle before grim
+  # so slurp's overlay can't be captured into the shot.
+  geo="$(slurp -b '#1e1e2e80' -c '#00000000')" || exit 0
+  [ -n "$geo" ] || exit 0
+  sleep 0.08
+  grim -g "$geo" "$OUT"
+}
+
+# Freeze the cursor's monitor first, drag the selection on the frozen frame,
+# then crop from that file. The frame is a still image served by swayimg in
+# fullscreen, so a late selection always shows the moment the key was pressed.
+freeze_region() {
+  local mon geom mx my geo xy wh x y w h dims mw mh
+  mon="$(mmsg get cursorpos 2>/dev/null | jq -r '.monitor // empty' 2>/dev/null || true)"
+  if [ -z "$mon" ] || ! command -v swayimg >/dev/null 2>&1; then
+    live_region
+    return
+  fi
+  geom="$(mmsg get all-monitors 2>/dev/null \
+    | jq -r --arg n "$mon" '.monitors[] | select(.name == $n) | "\(.x) \(.y)"' 2>/dev/null \
+    | head -n1 || true)"
+  case "$geom" in
+    *' '*)
+      mx="''${geom%% *}"
+      my="''${geom##* }"
+      ;;
+    *)
+      live_region
+      return
+      ;;
+  esac
+  freeze="$(mktemp "''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}/shaonishos-shot-freeze-XXXXXX.png")"
+  trap cleanup_freeze EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  trap 'exit 129' HUP
+  # -s 1 captures the monitor in logical pixels, matching slurp's coordinates.
+  grim -o "$mon" -s 1 "$freeze"
+  # swayimg 4.x: -f fullscreen, -c section.key=value overrides; -a gives the
+  # window a stable app_id so mango rule.conf can keep it floating.
+  swayimg -f -a shaonishos-shot-freeze -c 'info.show=no' "$freeze" >/dev/null 2>&1 &
+  viewer=$!
+  sleep 0.15
+  geo="$(slurp -b '#1e1e2e80' -c '#00000000')" || exit 0
+  [ -n "$geo" ] || exit 0
+  stop_viewer
+  xy="''${geo%% *}"
+  wh="''${geo##* }"
+  x="''${xy%%,*}"
+  y="''${xy##*,}"
+  w="''${wh%%x*}"
+  h="''${wh##*x}"
+  dims="$(magick identify -format '%w %h' "$freeze")"
+  mw="''${dims%% *}"
+  mh="''${dims##* }"
+  # The freeze only holds this monitor's pixels; a selection off it has no shot.
+  if [ "$x" -lt "$mx" ] || [ "$y" -lt "$my" ] \
+    || [ $((x + w)) -gt $((mx + mw)) ] || [ $((y + h)) -gt $((my + mh)) ]; then
+    exit 0
+  fi
+  magick "$freeze" -crop "''${w}x''${h}+$((x - mx))+$((y - my))" +repage "$OUT"
+}
+
+case "$mode" in
+  region)
+    freeze_region
+    ;;
+  screen)
+    grim "$OUT"
+    ;;
+  window)
+    # geometry of the focused window via mango IPC (fallback: full screen).
+    # uses `jq` to build a grim "x,y WxH" string (same WxH as screen on failure).
+    geo="$(mmsg get focusing-client 2>/dev/null \
+      | jq -r '"\(.x),\(.y) \(.width)x\(.height)"' 2>/dev/null || true)"
+    if [[ -n "$geo" && "$geo" != "null" ]]; then
+      grim -g "$geo" "$OUT"
+    else
+      grim "$OUT"
+    fi
+    ;;
+  *)
+    echo "usage: shaonishos-shot [region|screen|window]" >&2
+    exit 1
+    ;;
+esac
+
+# copy to clipboard as PNG
+wl-copy --type image/png < "$OUT"
+
+notify-send "Screenshot" "Saved to $OUT (copied to clipboard)" -i camera-photo 2>/dev/null || true
+'';
+
+  # shaonishos-rec.sh
+  shaonishosRecScript = ''
+#!/usr/bin/env bash
+set -eu
+
+# shaonishos-rec: wayland screen recording toggle (wf-recorder).
+# Usage:
+#   shaonishos-rec            # toggle: start a region recording, or stop if running
+#   shaonishos-rec region     # start a slurp region recording
+#   shaonishos-rec screen     # start a full-screen recording
+#   shaonishos-rec stop       # stop any running recording
+# Env:
+#   SHAONISHOS_REC_DIR  output directory (default: ~/Videos/recordings)
+#   SHAONISHOS_REC_MIC=1 also capture the default microphone
+
+OUT_DIR="''${SHAONISHOS_REC_DIR:-$HOME/Videos/recordings}"
+PIDFILE="''${XDG_RUNTIME_DIR:-/tmp}/shaonishos-rec.pid"
+TS="$(date +'%Y-%m-%d_%H-%M-%S')"
+
+running() {
+  [ -f "$PIDFILE" ] || return 1
+  local pid
+  pid="$(cat "$PIDFILE" 2>/dev/null || true)"
+  [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null
+}
+
+stop() {
+  if running; then
+    kill -INT "$(cat "$PIDFILE")" 2>/dev/null || true
+    rm -f "$PIDFILE"
+    notify-send "Recording" "Stopped -> $OUT_DIR" -i media-record 2>/dev/null || true
+  else
+    rm -f "$PIDFILE"
+    notify-send "Recording" "Nothing to stop" -i media-record 2>/dev/null || true
+  fi
+}
+
+start() {
+  local mode="''${1:-region}"
+  local -a args=()
+  mkdir -p "$OUT_DIR"
+  local out="$OUT_DIR/rec_''${TS}.mkv"
+
+  case "$mode" in
+    region)
+      local geo
+      geo="$(slurp -b '#00000000' -c '#1c1c1c')" || exit 1
+      args=(-g "$geo")
+      ;;
+    screen) : ;;
+    *)
+      echo "shaonishos-rec: unknown mode '$mode'" >&2
+      exit 1
+      ;;
+  esac
+
+  local -a cmd=(wf-recorder -f "$out" "''${args[@]}")
+  if [ "''${SHAONISHOS_REC_MIC:-0}" = "1" ]; then
+    cmd+=(--audio="$(pactl get-default-source)")
+  fi
+
+  "''${cmd[@]}" >/dev/null 2>&1 &
+  echo $! >"$PIDFILE"
+  notify-send "Recording ($mode)" "-> $out" -i media-record 2>/dev/null || true
+}
+
+case "''${1:-toggle}" in
+  toggle)
+    if running; then stop; else start region; fi
+    ;;
+  region | screen) start "$1" ;;
+  stop) stop ;;
+  -h | --help) sed -n '3,12p' "$0" ;;
+  *)
+    echo "usage: shaonishos-rec [toggle|region|screen|stop]" >&2
+    exit 1
+    ;;
+esac
+'';
+
+  # shaonishos-layout.sh
+  shaonishosLayoutScript = ''
+#!/usr/bin/env bash
+# shaonishos-layout toggle the focused tag's layout between scroller <-> vertical_scroller.
+# Uses mango IPC (mmsg); must run inside the mango session (env inherited from `spawn`).
+# Bind: SUPER+CTRL+Slash  (SUPER+Slash sets scroller directly)
+set -eu
+
+if ! command -v mmsg >/dev/null 2>&1; then
+  echo "shaonishos-layout: mmsg not found are you in a mango session?" >&2
+  exit 1
+fi
+
+mon="$(mmsg get cursorpos 2>/dev/null | jq -r '.monitor // empty')"
+[ -n "$mon" ] || mon="$(mmsg get all-monitors 2>/dev/null | jq -r '.[0].name // empty')"
+[ -n "$mon" ] || { echo "shaonishos-layout: could not determine monitor" >&2; exit 1; }
+
+# layout symbol of the first active tag on the cursor monitor (layout = tag-rule symbol, e.g. S/VS)
+sym="$(mmsg get tags "$mon" 2>/dev/null | jq -r '[.tags[] | select(.is_active == true)][0].layout // empty')"
+[ -n "$sym" ] || sym="$(mmsg get all-tags 2>/dev/null | jq -r --arg mon "$mon" '[.all_tags[] | select(.monitor == $mon or .monitor.name == $mon) | .tags[] | select(.is_active == true)][0].layout // empty')"
+
+# map symbol -> layout name (get layouts wraps in {layouts:[...]})
+name="$(mmsg get layouts 2>/dev/null | jq -r --arg s "$sym" '[.layouts[] | select(.symbol == $s)][0].name // empty' | head -n1)"
+[ -n "$name" ] || name=scroller
+
+if [ "$name" = "vertical_scroller" ]; then
+  target=scroller
+else
+  target=vertical_scroller
+fi
+
+mmsg dispatch setlayout,"$target"
+'';
+
+  # shaonishos-binds.sh
+  shaonishosBindsScript = ''
+#!/usr/bin/env bash
+# shaonishos-binds mango keybind cheat sheet in a floating foot window.
+# Parses ~/.config/mango/config.conf into a sectioned "key -> action" table.
+# Bind: SUPER+SHIFT+Slash ("?"). Close: press any key (or q) inside the window.
+set -eu
+
+binds="''${SHAONISHOS_BINDS_BINDS:-$HOME/.config/mango/config.conf}"
+
+if [ ! -f "$binds" ]; then
+  echo "shaonishos-binds: no binds file at $binds" >&2
+  exit 1
+fi
+
+table="$(awk '
+  function header(h) {
+    sub(/^[ \t]*#[ \t]*/, "", h)          # drop "#" and following space
+    gsub(/^[ \t]*[=+\-]+/, "", h)         # drop leading dashes/equals
+    sub(/[ \t]*[=+\-]+[ \t]*$/, "", h)    # drop trailing dashes/equals
+    sub(/[ \t]+$/, "", h)                 # drop trailing spaces
+    if (h != "") printf "\n\033[1;36m%s\033[0m\n", h
+  }
+  /^[ \t]*#[ \t]*[=+\-]+/ { header($0); next }
+  /^[ \t]*#/ { next }
+  /^[ \t]*$/ { last=0; next }
+  /^[ \t]*(bind|mousebind|axisbind|gesturebind)/ {
+    sub(/[ \t]+#.*$/, "")                 # drop trailing inline comments
+    eq = index($0, "=")
+    if (eq == 0) next
+    lhs = substr($0, 1, eq - 1)
+    rhs = substr($0, eq + 1)
+    n = split(rhs, f, ",")
+    if (n < 3) next
+    printf "  \033[1;33m%-26s\033[0m %s\n", f[1] "+" f[2], f[3] (n >= 4 ? "," f[4] : "") (n >= 5 ? "," f[5] : "")
+    next
+  }
+' "$binds")"
+[ -n "$table" ] || table="no binds found in $binds"
+
+export SHAONISHOS_BINDS_TABLE="$table"
+exec kitty --class=shaonishos-binds -T keybinds bash -c 'printf "%s\n" "$SHAONISHOS_BINDS_TABLE"; echo; printf "  \e[2m[ press any key to close ]\e[0m\n"; read -r -n1 _'
+'';
+
+  # shaonishos-ytdl.sh
+  shaonishosYtdlScript = ''
+#!/usr/bin/env bash
+set -eu
+
+# --[colors]--
+R='\033[0;31m' G='\033[0;32m' Y='\033[1;33m' C='\033[0;36m' N='\033[0m'
+
+# --[defaults]--
+QUALITY="best"
+FORCE_AUDIO=false
+URL=""
+
+# --[args]--
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --best)  QUALITY="best"; shift ;;
+        --1080)  QUALITY="1080"; shift ;;
+        --720)   QUALITY="720"; shift ;;
+        --audio) FORCE_AUDIO=true; shift ;;
+        -h|--help)
+            echo "Usage: shaonishos-ytdl [OPTIONS] <URL>"
+            echo ""
+            echo "Options:"
+            echo "  --best    Best available quality (default)"
+            echo "  --1080    Cap at 1080p"
+            echo "  --720     Cap at 720p"
+            echo "  --audio   Audio only (mp3)"
+            exit 0 ;;
+        *)       URL="$1"; shift ;;
+    esac
+done
+
+if [[ -z "$URL" ]]; then
+    echo -e "''${C}Paste a YouTube URL:''${N}"
+    read -r URL
+fi
+
+if [[ ! "$URL" =~ ^https?:// ]]; then
+    echo -e "''${R}Error:''${N} Invalid URL. Make sure to quote it:"
+    echo -e "  ''${Y}dl \"https://youtube.com/playlist?list=...\"''${N}"
+    exit 1
+fi
+
+# --[helpers]--
+sanitize() {
+    echo "$1" | sed 's/[\/\\:*?"<>|]/-/g' | sed 's/  */ /g' | sed 's/^ *//;s/ *$//'
+}
+
+detect_season() {
+    local title="$1"
+    local num
+    num=$(echo "$title" | grep -oP '(?i)(?:season|s)\s*(\d+)' | grep -oP '\d+' | head -1)
+    if [[ -n "$num" ]]; then
+        printf "S%02d" "$num"
+    else
+        echo "S01"
+    fi
+}
+
+quality_fmt() {
+    if $FORCE_AUDIO; then
+        echo "bestaudio/best"
+    else
+        case "$QUALITY" in
+            best) echo "bestvideo+bestaudio/best" ;;
+            1080) echo "bestvideo[height<=1080]+bestaudio/best[height<=1080]/best" ;;
+            720)  echo "bestvideo[height<=720]+bestaudio/best[height<=720]/best" ;;
+            video-only) echo "bestvideo/best" ;;
+        esac
+    fi
+}
+
+dl_video() {
+    local url="$1" out="$2" fmt="$3"
+    yt-dlp -o "$out" -f "$fmt" \
+        --embed-thumbnail --embed-metadata \
+        --embed-subs --sub-langs "en,en-US,ja" \
+        --convert-subs srt \
+        --no-overwrites \
+        "$url"
+}
+
+# --[main]--
+PLAYLIST_TITLE=$(yt-dlp --flat-playlist --print "%(playlist_title)s" "$URL" 2>/dev/null | head -1)
+ITEM_COUNT=$(yt-dlp --flat-playlist --print "%(playlist_count)s" "$URL" 2>/dev/null | head -1)
+
+if [[ -z "$ITEM_COUNT" || "$ITEM_COUNT" == "NA" || "$ITEM_COUNT" -le 1 ]]; then
+    VID_TITLE=$(yt-dlp --print "%(title)s" "$URL" 2>/dev/null | head -1)
+    echo -e "''${G}Video:''${N} $VID_TITLE"
+
+    FMT_CHOICE=$(echo -e "🎬 Video\n🎵 Audio only\n🖼  Only video" \
+        | fzf --prompt="Format > " --height=8 --reverse \
+        || echo "🎬 Video")
+
+    case "$FMT_CHOICE" in
+        *"Audio"*) FORCE_AUDIO=true;;
+        *"Only video"*) QUALITY="video-only";;
+    esac
+
+    dl_video "$URL" "$HOME/Downloads/%(title)s.%(ext)s" "$(quality_fmt)"
+    echo -e "''${G}Done!''${N} Saved to ~/Downloads/"
+    exit 0
+fi
+
+echo -e "''${C}Playlist:''${N} $PLAYLIST_TITLE ($ITEM_COUNT items)"
+
+# --[type select]--
+TYPE_MSG=$(echo -e "🎬 Series\n🎵 Music\n📋 Generic" \
+    | fzf --prompt="Content type > " --height=10 --reverse \
+        --header="How should this be formatted?" \
+    || echo "📋 Generic")
+
+# --[quality select]--
+if ! $FORCE_AUDIO; then
+    QUALITY_MSG=$(echo -e "⭐ Best quality\n📺 1080p\n🖥  720p\n🎵 Audio only" \
+        | fzf --prompt="Quality > " --height=10 --reverse \
+            --header="Select quality:" \
+        || echo "⭐ Best quality")
+
+    case "$QUALITY_MSG" in
+        *"1080"*)  QUALITY="1080" ;;
+        *"720"*)   QUALITY="720" ;;
+        *"Audio"*) FORCE_AUDIO=true ;;
+        *)         QUALITY="best" ;;
+    esac
+fi
+
+# --[folder name]--
+DEFAULT_FOLDER=$(sanitize "$PLAYLIST_TITLE")
+echo -e "''${C}Download folder:''${N} ~/Downloads/$DEFAULT_FOLDER"
+echo -ne "''${Y}Press Enter to confirm, or type a custom name:''${N} "
+read -r CUSTOM
+FOLDER_NAME=$( [[ -n "$CUSTOM" ]] && sanitize "$CUSTOM" || echo "$DEFAULT_FOLDER" )
+
+# --[download]--
+DL_DIR="$HOME/Downloads/$FOLDER_NAME"
+mkdir -p "$DL_DIR"
+FMT=$(quality_fmt)
+
+case "$TYPE_MSG" in
+    *"Series")
+        SEASON=$(detect_season "$PLAYLIST_TITLE")
+        echo -e "''${G}Downloading series:''${N} $PLAYLIST_TITLE [$SEASON]"
+        dl_video "$URL" "$DL_DIR/''${SEASON}%(playlist_index)02d - %(title)s.%(ext)s" "$FMT"
+        ;;
+    *"Music")
+        FORCE_AUDIO=true
+        FMT="bestaudio/best"
+        echo -e "''${G}Downloading album:''${N} $PLAYLIST_TITLE"
+        dl_video "$URL" "$DL_DIR/%(playlist_index)02d - %(title)s.%(ext)s" "$FMT"
+        # convert to mp3
+        for f in "$DL_DIR"/*.webm "$DL_DIR"/*.m4a "$DL_DIR"/*.opus; do
+            [[ -f "$f" ]] && ffmpeg -i "$f" -q:a 0 "''${f%.*}.mp3" -y && rm "$f" 2>/dev/null || true
+        done
+        ;;
+    *)
+        echo -e "''${G}Downloading playlist:''${N} $PLAYLIST_TITLE"
+        dl_video "$URL" "$DL_DIR/%(playlist_index)02d - %(title)s.%(ext)s" "$FMT"
+        ;;
+esac
+
+echo -e "''${G}Done!''${N} Saved to ~/Downloads/$FOLDER_NAME/"
+'';
+
   # ===== MangoWC (uses Noctalia) =====
   shaonishosWMs =
     { pkgs, lib, ... }:
@@ -3172,8 +3985,6 @@ let
         # screenshots
         bind=SUPER+SHIFT,3,spawn,wm-shot screen
         bind=SUPER+SHIFT,4,spawn,wm-shot area
-        bind=SUPER+SHIFT,s,spawn,wm-shot area
-        bind=SUPER+CTRL+SHIFT,s,spawn,wm-shot screen
         bind=NONE,Print,spawn,wm-shot area
         bind=CTRL,Print,spawn,wm-shot screen
 
@@ -3280,8 +4091,92 @@ let
 
         ${mangoTags}
       '';
+
+      # ===== Patched Mango: zoom, screen-share shield, Alt-Tab warp =====
+      shaonishosMangoZoom =
+        { pkgs, lib, ... }:
+        let
+      unpack =
+        name: data:
+        pkgs.runCommand name {
+          inherit data;
+          passAsFile = [ "data" ];
+        } ''
+          base64 -di "$dataPath" | gzip -d > $out
+        '';
+
+          scenefx = inputs.mango-zoom.inputs.scenefx.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+          wlrootsPrivacy = pkgs.wlroots_0_20.overrideAttrs (o: {
+            patches = (o.patches or [ ]) ++ [
+              (unpack "wlroots-capture-privacy.patch" herWlrootsPatch)
+            ];
+          });
+
+          mangoZoom = pkgs.stdenv.mkDerivation {
+            pname = "mango";
+            version = "0.18.2-zoom";
+            src = inputs.mango-zoom.outPath;
+            patches = [
+              (unpack "screen-zoom.patch" herZoomPatch)
+              (unpack "switcher-warp.patch" herWarpPatch)
+              (unpack "stream-privacy.patch" herPrivacyPatch)
+            ];
+            mesonFlags = [ (lib.mesonEnable "xwayland" true) ];
+            nativeBuildInputs = with pkgs; [
+              meson
+              ninja
+              pkg-config
+              wayland-scanner
+            ];
+            buildInputs =
+              (with pkgs; [
+                libinput
+                libxcb
+                libxkbcommon
+                pcre2
+                pango
+                cjson
+                pixman
+                wayland
+                wayland-protocols
+                libGL
+                libdrm
+                libx11
+                libxcb-wm
+                xwayland
+              ])
+              ++ [
+                wlrootsPrivacy
+                scenefx
+              ];
+            passthru.providedSessions = [ "mango" ];
+            meta.mainProgram = "mango";
+          };
+
+          clean = text: lib.concatMapStringsSep "\n" lib.trim (lib.splitString "\n" text);
+        in
+        {
+          programs.mango.package = mangoZoom;
+
+          home-manager.users.shaonishos.xdg.configFile."mango/config.conf".text = clean ''
+            zoom_max=4.0
+            zoom_speed=1.0
+            bind=SUPER,z,screen_zoom_toggle,0
+            bind=SUPER+SHIFT,x,screen_zoom_in,0
+            bind=SUPER+SHIFT,c,screen_zoom_out,0
+            bind=SUPER+SHIFT,0,screen_zoom_reset,0
+            axisbind=SUPER+SHIFT,UP,screen_zoom_in
+            axisbind=SUPER+SHIFT,DOWN,screen_zoom_out
+            bind=SUPER+CTRL+SHIFT,g,toggleshield
+            window_rule=app_id:^org.keepassxc.KeePassXC$,shield_when_capture:1
+            window_rule=app_id:^(discord|vesktop),shield_when_capture:1
+          '';
+        };
+
     in
     {
+      imports = [ shaonishosMangoZoom ];
       programs.mango.enable = true;
 
       environment.systemPackages = [
@@ -3313,6 +4208,90 @@ let
         xdg.configFile."mango/config.conf".text = clean mangoConfig;
       };
     };
+  # ===== Extra scripts for Mango =====
+  shaonishosMangoScripts =
+    { pkgs, lib, ... }:
+    let
+      tool =
+        name: script: deps:
+        pkgs.writeShellScriptBin name ''
+          export PATH=${lib.makeBinPath deps}:$PATH
+          exec ${pkgs.bash}/bin/bash ${script} "$@"
+        '';
+
+      shaonishos-shot = pkgs.writeText "shaonishos-shot.sh" shaonishosShotScript;
+      shaonishos-rec = pkgs.writeText "shaonishos-rec.sh" shaonishosRecScript;
+      shaonishos-layout = pkgs.writeText "shaonishos-layout.sh" shaonishosLayoutScript;
+      shaonishos-binds = pkgs.writeText "shaonishos-binds.sh" shaonishosBindsScript;
+      shaonishos-ytdl = pkgs.writeText "shaonishos-ytdl.sh" shaonishosYtdlScript;
+
+      clean = text: lib.concatMapStringsSep "\n" lib.trim (lib.splitString "\n" text);
+    in
+    {
+      environment.systemPackages = [
+        (tool "shaonishos-shot" shaonishos-shot (
+          with pkgs;
+          [
+            grim
+            slurp
+            swayimg
+            imagemagick
+            jq
+            wl-clipboard
+            libnotify
+            util-linux
+            coreutils
+          ]
+        ))
+        (tool "shaonishos-rec" shaonishos-rec (
+          with pkgs;
+          [
+            wf-recorder
+            slurp
+            libnotify
+            pulseaudio
+            coreutils
+            gnused
+          ]
+        ))
+        (tool "shaonishos-layout" shaonishos-layout (
+          with pkgs;
+          [
+            jq
+            coreutils
+          ]
+        ))
+        (tool "shaonishos-binds" shaonishos-binds (
+          with pkgs;
+          [
+            gawk
+            coreutils
+          ]
+        ))
+        (tool "shaonishos-ytdl" shaonishos-ytdl (
+          with pkgs;
+          [
+            yt-dlp
+            ffmpeg
+            fzf
+            gnugrep
+            gnused
+            coreutils
+          ]
+        ))
+      ];
+
+      home-manager.users.shaonishos.xdg.configFile."mango/config.conf".text = clean ''
+        bind=SUPER+SHIFT,s,spawn,shaonishos-shot region
+        bind=SUPER+CTRL+SHIFT,s,spawn,shaonishos-shot screen
+        bind=SUPER+ALT+SHIFT,s,spawn,shaonishos-shot window
+        bind=SUPER+ALT,r,spawn,shaonishos-rec
+        bind=SUPER+SHIFT,slash,spawn,shaonishos-binds
+        bind=SUPER+CTRL,slash,spawn,shaonishos-layout
+        window_rule=is_floating:1,width:0.9,height:0.8,offset_x:0,offset_y:0,app_id:^shaonishos-binds$
+        window_rule=app_id:^shaonishos-shot-freeze$,is_floating:1,no_animation:1
+      '';
+    };
 in
 {
   imports = [
@@ -3332,6 +4311,7 @@ in
     shaonishosZoom
     shaonishosMoreStuff
     shaonishosWMs
+    shaonishosMangoScripts
   ];
 
   # ===== Nix =====

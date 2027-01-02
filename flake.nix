@@ -37,7 +37,10 @@
       url = "github:Amansingh-afk/milli.nvim";
       flake = false;
     };
-
+    mango-zoom = {
+      url = "github:mangowm/mango/0.18.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
